@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Sign in | BBU Campus{% endblock %}
+{% block page_context %}Sign in{% endblock %}
+{% block content %}
+<div class="auth-layout">
+    <div class="auth-intro">
+        <div class="eyebrow">YOUR ACADEMIC WORKSPACE</div>
+        <h1>Welcome back.</h1>
+        <p>Sign in to access your academic records, courses and campus workspace.</p>
+        <div class="auth-points"><span>✓ Secure account access</span><span>✓ Role-based permissions</span><span>✓ Connected academic records</span></div>
+    </div>
+    <div class="auth-card">
+        <div class="auth-card-mark">B</div>
+        <h2>Sign in to BBU Campus</h2>
+        <p class="auth-subtitle">Enter your account details to continue.</p>
+        {% if form.errors %}<div class="alert alert-danger" role="alert">Invalid username or password. Please try again.</div>{% endif %}
+        {% if next %}
+            {% if user.is_authenticated %}<div class="alert alert-warning">Your account doesn't have access to this page. Please use an authorized account.</div>
+            {% else %}<div class="alert alert-info">Please sign in to view this page.</div>{% endif %}
+        {% endif %}
+        <form method="post" action="{% url 'login' %}">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next }}">
+            <div class="mb-3"><label for="id_username" class="form-label">Username</label><input type="text" name="username" autofocus autocapitalize="none" autocomplete="username" maxlength="150" required id="id_username" class="form-control" placeholder="Enter your username"></div>
+            <div class="mb-4"><label for="id_password" class="form-label">Password</label><input type="password" name="password" autocomplete="current-password" required id="id_password" class="form-control" placeholder="Enter your password"></div>
+            <button type="submit" class="btn btn-campus-primary w-100 py-2">Sign in <span>→</span></button>
+        </form>
+        <div class="auth-register">Don't have an account? <a href="{% url 'students:register' %}">Register as a student</a></div>
+        <div class="auth-security">Your access is protected by your assigned account permissions.</div>
+    </div>
+</div>
+{% endblock %}
